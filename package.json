@@ -1,0 +1,51 @@
+{
+  "name": "lockedin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "doctor": "node scripts/doctor.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "test:db": "node --test tests/database.test.mjs",
+    "test:ai": "node --import tsx --conditions=react-server --test tests/*.test.ts",
+    "test": "npm run test:db && npm run test:ai && npm run test:ui",
+    "test:ui": "node --import tsx --test tests/ui/*.test.tsx",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:reset": "supabase db reset"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@ai-sdk/groq": "4.0.91",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "ai": "7.1.1",
+    "lucide-react": "1.88.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
+    "jsdom": "29.1.1",
+    "supabase": "3.5.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}

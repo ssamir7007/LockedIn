@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+:root { color-scheme: dark; background: #0c0d0d; color: #f4f4f5; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+main { overflow-wrap: anywhere; }
+input, select, textarea { min-width: 0; }
+button, a { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+::selection { background: #bef264; color: #0c0d0d; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid #bef264; outline-offset: 5px; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+label { display: block; margin-bottom: .6rem; font-size: .875rem; font-weight: 500; color: #e4e4e7; }
+input:not([type="checkbox"]):not([type="radio"]) { width: 100%; border: 1px solid #303232; border-radius: .7rem; background: #151717; padding: .85rem 1rem; color: #fafafa; font-size: 1rem; }
+input::placeholder { color: #71717a; }
+select, textarea { width: 100%; border: 1px solid #303232; border-radius: .7rem; background: #151717; padding: .85rem 1rem; color: #fafafa; font-size: 1rem; }
+textarea { resize: vertical; }
+textarea::placeholder { color: #71717a; }
+select { appearance: none; padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+}
+
+/* Keep component defaults below Tailwind utilities so responsive classes win. */
+@layer components {
+.eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; color: #bef264; }
+.button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 48px; padding: .75rem 1.25rem; border-radius: .7rem; font-size: .875rem; font-weight: 600; transition: background .15s; }
+.button-primary { background: #bef264; color: #17200b; }
+.button-primary:hover:not(:disabled) { background: #d0fa8c; }
+.button-secondary { border: 1px solid #343737; background: #171919; color: #e4e4e7; }
+.button-secondary:hover:not(:disabled) { background: #252828; }
+.notice, .error { padding: 1rem; border-radius: .7rem; font-size: .875rem; line-height: 1.6; }
+.notice { background: #bef2640c; border: 1px solid #bef26430; color: #d9e8c4; }
+.error { background: #fb71850d; border: 1px solid #fb718540; color: #fda4af; }
+.grid-pattern { background-image: linear-gradient(#ffffff04 1px, transparent 1px), linear-gradient(90deg, #ffffff04 1px, transparent 1px); background-size: 44px 44px; }
+.progress-bar { display: block; width: 100%; height: .5rem; border: 0; border-radius: 999px; overflow: hidden; background: #ffffff12; }
+.progress-bar::-webkit-progress-bar { background: #ffffff12; border-radius: 999px; }
+.progress-bar::-webkit-progress-value { background: #bef264; border-radius: 999px; }
+.progress-bar::-moz-progress-bar { background: #bef264; border-radius: 999px; }
+}

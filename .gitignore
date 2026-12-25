@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.vercel/
+.npmrc
+*.pem
+*.key
+client_secret*.json
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+coverage/
+supabase/.temp/
+supabase/.branches/
+.DS_Store
+*.log
